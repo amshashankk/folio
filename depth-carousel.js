@@ -292,9 +292,67 @@
     if (active()) { pos = focus; layout(pos); }
   });
 
+  /* ---- autoplay ------------------------------------------------------
+     Advances one card every 3s through setFocus(), so each move uses the
+     same 700ms power3.out tween as manual navigation — no separate easing.
+     Pauses on hover, on keyboard focus, while the tab is hidden, and for
+     anyone with prefers-reduced-motion set. Manual navigation restarts the
+     clock instead of competing with it. ------------------------------- */
+  var AUTOPLAY_MS = 3000;
+  var autoTimer = 0;
+  var autoPaused = false;
+
+  function stopAuto() { clearInterval(autoTimer); autoTimer = 0; }
+
+  function startAuto() {
+    stopAuto();
+    if (reduced.matches || autoPaused || document.hidden || count < 2) return;
+    autoTimer = setInterval(function () {
+      if (document.hidden || !active()) return;
+      navigateBy(1);
+    }, AUTOPLAY_MS);
+  }
+
+  function pauseAuto() { autoPaused = true; stopAuto(); }
+  function resumeAuto() { autoPaused = false; startAuto(); }
+
+  /* Mouse hover pauses; touch does not reliably fire leave, so a tap just
+     restarts the timer on pointerup instead of pausing forever. */
+  root.addEventListener('pointerenter', function (e) {
+    if (e.pointerType === 'mouse') pauseAuto();
+  });
+  root.addEventListener('pointerleave', function (e) {
+    if (e.pointerType === 'mouse') resumeAuto();
+  });
+  root.addEventListener('pointerup', function (e) {
+    if (e.pointerType !== 'mouse') startAuto();
+  });
+
+  /* Keyboard users get the same courtesy as hover. */
+  root.addEventListener('focusin', pauseAuto);
+  root.addEventListener('focusout', function (e) {
+    if (!root.contains(e.relatedTarget)) resumeAuto();
+  });
+
+  /* Arrows, dots, wheel and keys all reset the interval. */
+  ['wheel', 'keydown'].forEach(function (evt) {
+    root.addEventListener(evt, function () { startAuto(); }, { passive: true });
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAuto(); else startAuto();
+  });
+
+  if (reduced.addEventListener) {
+    reduced.addEventListener('change', function () {
+      if (reduced.matches) stopAuto(); else startAuto();
+    });
+  }
+
   /* ---- boot ---- */
   measure();
   setDots(0);
+  startAuto();
 
   if ('ResizeObserver' in window) {
     new ResizeObserver(measure).observe(root);

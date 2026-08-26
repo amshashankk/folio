@@ -2274,13 +2274,13 @@ main.page--leaving {
   letter-spacing: -0.025em;
   line-height: 1.1;
   margin-bottom: 1.25rem;
-  max-width: 26ch;
+  max-width: none;
 }
 
 .cs-hero__sub {
   font-size: clamp(1rem, 1.5vw, var(--fs-body));
   color: var(--text-muted);
-  max-width: 60ch;
+  max-width: none;
   line-height: 1.65;
 }
 
@@ -2824,7 +2824,7 @@ main.page--leaving {
   letter-spacing: -0.025em;
   line-height: 1.15;
   margin-bottom: 1.25rem;
-  max-width: 32ch;
+  max-width: none;
   text-wrap: balance;
   word-spacing: -0.02em;
 }
@@ -4592,11 +4592,15 @@ body:has(.not-found) .footer {
    .direction h3 was 16px, smaller than the 18px paragraph it headed.
    ============================================================ */
 .cs-section {
-  /* Was 75%, a percentage, so the line length grew with the viewport and
-     hit ~92 characters on a wide screen. An absolute cap holds the
-     measure near 68 characters at every width. */
-  --measure: 38rem;
-  --headline: 34rem;
+  /* Prose fills the container. The earlier 38rem cap held the line near
+     68 characters, but left ~496px of the 1200px block empty on the right
+     at 1440 and made case studies ~20% taller than they needed to be.
+     Landscape figures now span the same full width, so the text matches
+     them rather than sitting in a narrow column beside dead space.
+     Trade-off, recorded deliberately: the line runs long on wide screens
+     (~117 characters at 1440). Type size is unchanged at 18px by choice. */
+  --measure: none;
+  --headline: none;
 }
 .cs-content {
   max-width: none;
