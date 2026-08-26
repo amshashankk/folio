@@ -108,9 +108,9 @@
   .doc section:has(> .doc__entry-main) > .doc__h{ flex:0 0 100% !important; }
   .doc__entry-main{ order:1 !important; font-weight:700 !important; }
   .doc__entry-sub { order:2 !important; }
-  /* flex strips whitespace between items, so the spaces around the
-     dash must be non-breaking or it renders as "Month- SpeakX" */
-  .doc__entry-sub::before{ content:"\00a0\2013\00a0" !important; }
+  /* No dash between the award and the company; a gap separates them.
+     flex strips plain whitespace, so the space is set as a margin. */
+  .doc__entry-sub{ margin-left:.5em !important; }
   .doc__two > div{ font-size:8.4pt !important; line-height:1.3 !important; }
 
   /* ---- keep blocks together ---- */
