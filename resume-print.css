@@ -20,23 +20,23 @@
    exhausted, yields under 30px.
    ============================================================ */
 @media print{
-  @page{ size:letter; margin:10mm !important; }
+  @page{ size:A4; margin:11mm !important; }
 
   html,body{ font-size:9pt !important; line-height:1.16 !important; color:#000 !important; }
 
   /* ---- masthead: centred, like the reference ---- */
   .doc header{ text-align:center !important; margin:0 0 5pt !important; }
   .doc__name{
-    font-size:19pt !important; font-weight:700 !important; line-height:1.05 !important;
+    font-size:17pt !important; font-weight:700 !important; line-height:1.05 !important;
     letter-spacing:-.012em !important; margin:0 0 1pt !important; color:#000 !important;
   }
   .doc__role{
-    font-size:10pt !important; line-height:1.2 !important; margin:0 0 1.5pt !important;
-    color:#2f5fa8 !important; font-weight:400 !important;
+    font-size:9.4pt !important; line-height:1.2 !important; margin:0 0 2pt !important;
+    color:#000 !important; font-weight:400 !important;
   }
   .doc__contact{
-    font-size:8.6pt !important; line-height:1.25 !important; margin:0 !important;
-    color:#2f5fa8 !important;
+    font-size:8.8pt !important; line-height:1.3 !important; margin:0 !important;
+    color:#000 !important;
   }
   .doc__contact a{ color:#2f5fa8 !important; text-decoration:none !important; }
   .doc__contact .sep{ color:#2f5fa8 !important; }
@@ -44,7 +44,7 @@
 
   /* ---- section headings: bold, black, full-width rule under ---- */
   .doc__h, h2{
-    font-size:9.4pt !important; font-weight:700 !important; line-height:1.2 !important;
+    font-size:8.6pt !important; font-weight:700 !important; line-height:1.2 !important;
     text-transform:uppercase !important; letter-spacing:.02em !important;
     color:#000 !important; margin:6pt 0 2pt !important;
     border-bottom:.6pt solid #000 !important; padding-bottom:.8pt !important;
@@ -58,7 +58,7 @@
   }
   .doc__job-title{
     grid-column:1 !important; margin:0 !important;
-    font-size:9.6pt !important; font-weight:700 !important;
+    font-size:9pt !important; font-weight:700 !important;
     color:#2f5fa8 !important; line-height:1.2 !important;
   }
   .doc__job-meta{
@@ -70,9 +70,9 @@
 
   /* ---- body copy: justified, tight ---- */
   p{ font-size:9pt !important; line-height:1.16 !important; margin:0 0 2pt !important;
-     text-align:justify !important; hyphens:auto !important; }
+     text-align:left !important; hyphens:none !important; }
   li{ font-size:8.8pt !important; line-height:1.16 !important; margin:0 0 .8pt !important;
-      text-align:justify !important; hyphens:auto !important; }
+      text-align:left !important; hyphens:none !important; }
   ul,ol{ margin:.5pt 0 1pt !important; padding-left:11pt !important; }
   /* the justify rule above must not reach the centred masthead */
   .doc header p, .doc header div{ text-align:center !important; }
@@ -89,7 +89,29 @@
   section{ margin:0 0 1pt !important; }
 
   /* ---- Recognition and Education entry rows ---- */
-  .doc__entry-sub, .doc__two > div{ font-size:9pt !important; line-height:1.18 !important; }
+  /* Recognition and Education read as one line each on the Figma sheet:
+     "Best Performer of the Month - SpeakX | May 2025". Inline the two
+     paragraphs rather than restructure the markup. */
+  .doc__entry-sub, .doc__entry-main{
+    display:inline !important; font-size:8.4pt !important; line-height:1.3 !important; margin:0 !important;
+  }
+  /* Figma sheet reads "Best Performer of the Month - SpeakX | May 2025",
+     i.e. the award first. The markup has the sub line first, so flip the
+     visual order with flex rather than restructure the HTML. */
+  .doc__two > div{ display:flex !important; flex-wrap:wrap !important; gap:0 !important; }
+  /* Education has no .doc__two wrapper, so flip it at section level.
+     Scoped with :has() so the Work Experience section is untouched —
+     making that flex would lay the roles out side by side. */
+  .doc section:has(> .doc__entry-main):not(:has(.doc__job)){
+    display:flex !important; flex-wrap:wrap !important; gap:0 !important;
+  }
+  .doc section:has(> .doc__entry-main) > .doc__h{ flex:0 0 100% !important; }
+  .doc__entry-main{ order:1 !important; font-weight:700 !important; }
+  .doc__entry-sub { order:2 !important; }
+  /* flex strips whitespace between items, so the spaces around the
+     dash must be non-breaking or it renders as "Month- SpeakX" */
+  .doc__entry-sub::before{ content:"\00a0\2013\00a0" !important; }
+  .doc__two > div{ font-size:8.4pt !important; line-height:1.3 !important; }
 
   /* ---- keep blocks together ---- */
   .doc__h, h2, .doc__job-title{ break-after:avoid; page-break-after:avoid; }
