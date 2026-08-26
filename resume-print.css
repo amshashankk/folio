@@ -1,123 +1,132 @@
 /* ============================================================
-   resume-print.css — one-page print layout, styled after the
-   Gauravi Linjara reference: centred masthead, ruled section
-   headings, accent role titles with right-aligned company/dates,
-   justified body copy.
+   resume-print.css — printed resume.
 
-   Screen view is untouched — everything here is inside @media print.
+   Implements Figma node 11936:34878 ("ShashankKesarwani") from
+   On-Going-Designs. The frame is 596 x 842 at 1px = 1pt, i.e. exactly
+   A4, with 32pt side margins giving a 532pt content column — so the
+   design's values transcribe directly into points with no rescaling.
 
-   Measured 26 Aug 2026 on the live resume: 9pt / 1.13 leading with
-   10mm margins fits one letter page with every bullet, both skills
-   blocks and the full summary intact.
+   Screen view is untouched; everything here is inside @media print.
 
-   NOTE: @page needs !important — the page's own inline print block
-   sets @page{margin:14mm}, which otherwise wins and spills Education
-   onto a second page.
+   Note on the rules under each heading: the Figma file draws them as a
+   0.5px vector (imgVector1) repeated six times. A border-bottom is the
+   correct CSS primitive for a straight hairline and reproduces the same
+   532pt x 0.5px geometry, so the divider is drawn rather than embedded
+   as an SVG. No glyph or icon assets appear in this design.
 
-   If content grows and it spills again, the levers in order of value
-   are: merge Tools into Core Expertise, then trim the oldest roles,
-   then the summary. Do NOT tighten section spacing — already
-   exhausted, yields under 30px.
+   @page needs !important: the page's own inline print block sets
+   @page{margin:14mm}, which otherwise wins.
    ============================================================ */
 @media print{
-  @page{ size:A4; margin:11mm !important; }
+  @page{ size:A4; margin:32pt !important; }
 
-  html,body{ font-size:9pt !important; line-height:1.16 !important; color:#000 !important; }
-
-  /* ---- masthead: centred, like the reference ---- */
-  .doc header{ text-align:center !important; margin:0 0 5pt !important; }
-  .doc__name{
-    font-size:17pt !important; font-weight:700 !important; line-height:1.05 !important;
-    letter-spacing:-.012em !important; margin:0 0 1pt !important; color:#000 !important;
-  }
-  .doc__role{
-    font-size:9.4pt !important; line-height:1.2 !important; margin:0 0 2pt !important;
-    color:#000 !important; font-weight:400 !important;
-  }
-  .doc__contact{
-    font-size:8.8pt !important; line-height:1.3 !important; margin:0 !important;
+  html,body{
+    font-family:'Inter',system-ui,sans-serif !important;
+    font-size:8.4pt !important;
+    line-height:normal !important;
     color:#000 !important;
+    background:#fff !important;
   }
-  .doc__contact a{ color:#2f5fa8 !important; text-decoration:none !important; }
-  .doc__contact .sep{ color:#2f5fa8 !important; }
+
+  /* ---- masthead ------------------------------------------------ */
+  .doc header{ text-align:center !important; margin:0 0 15pt !important; }
+
+  .doc__name{                       /* 16pt semibold, uppercase */
+    font-size:16pt !important; font-weight:600 !important;
+    text-transform:uppercase !important; letter-spacing:0 !important;
+    line-height:normal !important; margin:0 0 7pt !important; color:#000 !important;
+  }
+  .doc__role{                       /* 11pt medium */
+    font-size:11pt !important; font-weight:500 !important;
+    line-height:normal !important; margin:0 0 10pt !important; color:#000 !important;
+  }
+  .doc__contact{                    /* 11pt medium, 24pt gaps, no separators */
+    display:flex !important; justify-content:center !important; align-items:center !important;
+    gap:24pt !important; flex-wrap:nowrap !important;
+    font-size:11pt !important; font-weight:500 !important;
+    line-height:normal !important; margin:0 !important; color:#000 !important;
+  }
+  .doc__contact .sep{ display:none !important; }   /* design uses gaps, not dots */
+  .doc__contact a{ color:#2559b3 !important; text-decoration:underline !important; }
+  .doc__contact a[href^="tel"], .doc__contact a[href^="mailto"]{
+    color:#000 !important; text-decoration:none !important;
+  }
   .doc header + hr{ display:none !important; }
 
-  /* ---- section headings: bold, black, full-width rule under ---- */
-  .doc__h, h2{
-    font-size:8.6pt !important; font-weight:700 !important; line-height:1.2 !important;
-    text-transform:uppercase !important; letter-spacing:.02em !important;
-    color:#000 !important; margin:6pt 0 2pt !important;
-    border-bottom:.6pt solid #000 !important; padding-bottom:.8pt !important;
+  /* ---- section headings: 10pt uppercase + hairline rule -------- */
+  .doc__h{
+    font-size:10pt !important; font-weight:600 !important;
+    text-transform:uppercase !important; letter-spacing:0 !important;
+    line-height:normal !important; color:#000 !important;
+    margin:0 0 4pt !important; padding-bottom:4pt !important;
+    border-bottom:0.5pt solid #000 !important;
   }
+  section{ margin:0 0 14pt !important; }
 
-  /* ---- roles: accent title left, company and dates right ---- */
+  /* ---- roles: blue title left, company and dates right ---------- */
   .doc__job{
     display:grid !important; grid-template-columns:1fr auto !important;
-    align-items:baseline !important; column-gap:10pt !important;
-    margin:0 0 2.5pt !important;
+    align-items:baseline !important; column-gap:12pt !important;
+    margin:0 0 10pt !important;
   }
   .doc__job-title{
     grid-column:1 !important; margin:0 !important;
-    font-size:9pt !important; font-weight:700 !important;
-    color:#2f5fa8 !important; line-height:1.2 !important;
+    font-size:10pt !important; font-weight:600 !important;
+    color:#2559b3 !important; line-height:normal !important;
   }
   .doc__job-meta{
     grid-column:2 !important; margin:0 !important; text-align:right !important;
-    white-space:nowrap !important; font-size:9pt !important; font-weight:700 !important;
-    color:#000 !important; line-height:1.2 !important;
+    white-space:nowrap !important; font-size:10pt !important; font-weight:600 !important;
+    color:#000 !important; line-height:normal !important;
   }
-  .doc__job ul{ grid-column:1 / -1 !important; margin:1pt 0 0 !important; }
+  .doc__job ul{ grid-column:1 / -1 !important; margin:4pt 0 0 !important; }
 
-  /* ---- body copy: justified, tight ---- */
-  p{ font-size:9pt !important; line-height:1.16 !important; margin:0 0 2pt !important;
-     text-align:left !important; hyphens:none !important; }
-  li{ font-size:8.8pt !important; line-height:1.16 !important; margin:0 0 .8pt !important;
-      text-align:left !important; hyphens:none !important; }
-  ul,ol{ margin:.5pt 0 1pt !important; padding-left:11pt !important; }
-  /* the justify rule above must not reach the centred masthead */
+  /* ---- body copy ------------------------------------------------ */
+  p{ font-size:8.4pt !important; line-height:normal !important; margin:0 !important;
+     text-align:left !important; hyphens:none !important; max-width:none !important; }
+  li{ font-size:8.4pt !important; line-height:normal !important; margin:0 !important;
+      text-align:left !important; hyphens:none !important; max-width:none !important; }
+  ul,ol{ margin:0 !important; padding-left:13.5pt !important; list-style:disc !important; }
+  /* the left-align rule above must not reach the centred masthead */
   .doc header p, .doc header div{ text-align:center !important; }
 
-  /* Summary, Core Expertise and Tools carry a reading-measure cap
-     (~568px) from the screen styles, so they stopped well short of the
-     right edge while bullets ran the full 785px. On a one-page resume
-     the column IS the measure — let every block run edge to edge. */
-  .doc__summary, .doc__tools, .doc p, .doc li,
-  .doc__entry-sub, .doc__two > div{
-    max-width:none !important; width:auto !important;
+  /* ---- Recognitions: two entries side by side ------------------- */
+  .doc__two{
+    display:flex !important; gap:105pt !important; align-items:center !important;
+    font-size:8.4pt !important; line-height:normal !important;
   }
-  li::marker{ font-size:.85em !important; }
-  section{ margin:0 0 1pt !important; }
-
-  /* ---- Recognition and Education entry rows ---- */
-  /* Recognition and Education read as one line each on the Figma sheet:
-     "Best Performer of the Month - SpeakX | May 2025". Inline the two
-     paragraphs rather than restructure the markup. */
+  .doc__two > div{ display:block !important; }
   .doc__entry-sub, .doc__entry-main{
-    display:inline !important; font-size:8.4pt !important; line-height:1.3 !important; margin:0 !important;
+    font-size:8.4pt !important; font-weight:400 !important;
+    line-height:normal !important; margin:0 !important;
+    /* these are flex items, so display:inline would be blockified and
+       flex-shrink would squeeze them into a one-character column */
+    flex:0 0 auto !important; white-space:nowrap !important;
   }
-  /* Figma sheet reads "Best Performer of the Month - SpeakX | May 2025",
-     i.e. the award first. The markup has the sub line first, so flip the
-     visual order with flex rather than restructure the HTML. */
-  .doc__two > div{ display:flex !important; flex-wrap:wrap !important; gap:0 !important; }
-  /* Education has no .doc__two wrapper, so flip it at section level.
-     Scoped with :has() so the Work Experience section is untouched —
-     making that flex would lay the roles out side by side. */
+  /* the design reads "Best Performer of the Month - SpeakX | May 2025",
+     i.e. award first; the markup has the sub line first, so flip it */
+  /* An entry pair (award + company) must never wrap internally... */
+  .doc__two > div{
+    display:flex !important; flex-wrap:nowrap !important; gap:0 !important;
+  }
+  /* ...but the Education section must wrap, because its heading takes a
+     full-width flex line. With nowrap the heading pushed both entry
+     lines off the right edge of the page entirely. */
   .doc section:has(> .doc__entry-main):not(:has(.doc__job)){
     display:flex !important; flex-wrap:wrap !important; gap:0 !important;
   }
   .doc section:has(> .doc__entry-main) > .doc__h{ flex:0 0 100% !important; }
-  .doc__entry-main{ order:1 !important; font-weight:700 !important; }
+  .doc__entry-main{ order:1 !important; }
   .doc__entry-sub { order:2 !important; }
-  /* No dash between the award and the company; a gap separates them.
-     flex strips plain whitespace, so the space is set as a margin. */
-  .doc__entry-sub{ margin-left:.5em !important; }
-  .doc__two > div{ font-size:8.4pt !important; line-height:1.3 !important; }
+  /* flex strips plain whitespace between items, so the separator
+     carries its own non-breaking spaces */
+  .doc__entry-sub::before{ content:"\00a0-\00a0" !important; }
 
-  /* ---- keep blocks together ---- */
-  .doc__h, h2, .doc__job-title{ break-after:avoid; page-break-after:avoid; }
-  li,p,.doc__job{ break-inside:avoid; page-break-inside:avoid; }
+  /* ---- pagination ----------------------------------------------- */
+  .doc__h, .doc__job-title{ break-after:avoid; page-break-after:avoid; }
+  li, p, .doc__job{ break-inside:avoid; page-break-inside:avoid; }
 
-  /* ---- colour to ink ---- */
+  /* ---- colour to ink -------------------------------------------- */
   *{ background:transparent !important; box-shadow:none !important; }
   .doc hr{ display:none !important; }
 }
