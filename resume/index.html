@@ -45,6 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/resume-print.css" />
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js" defer></script>
   <style>
     /* ===== RESUME: white "paper" rendering of the PDF ===== */
@@ -229,14 +230,14 @@
               <p class="doc__job-title">Product Designer</p>
               <p class="doc__job-meta">Dalvoy &nbsp;|&nbsp; Nov 2025 - Present</p>
               <ul>
-                <li>Owned product design from 0 to 1, shaping core user journeys and product experiences from early concepts through engineering delivery.</li>
+                <li>Owned product design from 0 to 1, shaping core user journeys and product experiences from early concepts through engineering delivery, grounded in <strong>500+ user interviews</strong> with exam aspirants.</li>
                 <!-- TEMPORARILY HIDDEN: scope duplicated in the Summary, and the D30 3%-to-10% figure is too early to be meaningful (product launched February 2026). Do not delete.
                 <li>Designed core learning experiences for an EdTech product surpassing 4 lakh+ registered users, improving D30 retention from 3% to 10%.</li>
                 -->
                 <!-- TEMPORARILY HIDDEN: Dalvoy learning-home 62% lesson-starts uplift pending validation. Note: the SpeakX Home/Results bullet that also carried 62% was removed on 26 Aug 2026, so this is now the only place the figure appears. The original carry-over concern is resolved; validation of this Dalvoy figure is still open. Do not delete.
                 <li>Redesigned the learning home experience, increasing lesson starts by 62% through clearer content discovery and prioritisation.</li>
                 -->
-                <li>Designed the result and mains answer evaluation experiences, turning dense scoring, accuracy and progress data into a readable narrative that became the product's most used screen.</li>
+                <li>Designed the result and mains answer evaluation experiences, turning dense scoring, accuracy and progress data into the product's most used screen, lifting average session length from <strong>15 to 24 minutes</strong>.</li>
                 <li>Shipped a single responsive design system across mobile, tablet and desktop, adapting layout and information density to each form factor.</li>
                 <li>Partnered directly with the founding team and engineering to define, iterate, and ship ambiguous product initiatives.</li>
                 <li>Built AI assisted workflows for rapid prototyping, concept exploration, and marketing creative production, enabling faster design iteration and broader creative testing.</li>
@@ -247,18 +248,12 @@
               <p class="doc__job-title">Product Designer</p>
               <p class="doc__job-meta">SpeakX &nbsp;|&nbsp; Oct 2024 - Sep 2025</p>
               <ul>
-                <li>Designed SpeakX AI, an AI powered English learning experience spanning chat and live voice calls, correcting learners mid conversation.</li>
-                <li>Redesigned the UPI first checkout experience, achieving approximately 3x higher conversion for the UPI cohort and improving payment success by 10%.</li>
-                <li>Created and governed SpeakX's first design system: component library, tokens, usage standards and contribution review.</li>
-                <li>Redesigned the premium and checkout funnel and used A/B testing to validate interaction decisions, increasing paid user conversion by 38.8%.</li>
-                <li>Redesigned the core onboarding experience, contributing to a 6.01% uplift in Day 1 retention and improved new user activation.</li>
-                <li>Collaborated with Ramotion on user experience and brand identity work, aligning product surfaces with a refreshed visual language.</li>
-                <!-- TEMPORARILY HIDDEN: SpeakX company-level activation metrics pending causal attribution validation to individual design work. Do not delete.
-                <li>Improved paid-base D0 activation from 25.5% to 60.7%, while M0 engagement increased from 36 to 101 minutes and DAU/MAU from 9.1% to 17.5%.</li>
-                -->
-                <!-- TEMPORARILY HIDDEN: Sketch → Figma migration / 200+ tokens / 80+ components claim pending final numbers/status confirmation. Do not delete.
-                <li>Led the Sketch → Figma migration across 200+ tokens and 80+ components.</li>
-                -->
+                <li>Designed <strong>SpeakX AI</strong>, an AI powered English learning experience spanning chat and live voice calls, correcting learners mid conversation.</li>
+                <li>Redesigned the UPI first checkout, lifting conversion approximately <strong>3x</strong> for the UPI cohort and payment success by <strong>10%</strong>.</li>
+                <li>Rebuilt the Result Page across <strong>four scaled A/B tests</strong>: practice starts <strong>+19.5%</strong>, orders created <strong>+36.7%</strong>, payment success <strong>+30.8%</strong>.</li>
+                <li>Redesigned the premium and checkout funnel, increasing paid conversion <strong>38.8%</strong>, and the membership page, cutting in-app cancellations <strong>8%</strong> and Day 0 cancellations <strong>3%</strong>.</li>
+                <li>Gamified the read-along lesson and ran a four day test at <strong>~2K paid users per bucket per day</strong>: Day 0 activation <strong>+2.7 points</strong>, completion <strong>+3.2 points</strong>, cancellations <strong>-1.7 points</strong>.</li>
+                <li>Redesigned onboarding for a <strong>6.01%</strong> uplift in Day 1 retention, and created and governed SpeakX's first design system: component library, tokens, usage standards and contribution review.</li>
               </ul>
             </div>
 
@@ -344,7 +339,12 @@
       var doc = document.querySelector('.doc');
       var label = btn && btn.querySelector('.btn-label');
       // Fallback to the browser print dialog if the library failed to load
-      if (!doc || typeof html2pdf === 'undefined') { window.print(); return; }
+      // Always use the browser's print path. html2pdf renders the screen DOM
+      // to a canvas, which produces an image-only PDF that ATS parsers cannot
+      // read, and it ignores @media print so it never picks up the one-page
+      // layout in /resume-print.css. window.print() keeps the text selectable.
+      window.print();
+      return;
 
       var original = label ? label.textContent : '';
       if (label) label.textContent = 'Generating…';

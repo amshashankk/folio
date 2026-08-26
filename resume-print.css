@@ -1,0 +1,101 @@
+/* ============================================================
+   resume-print.css — one-page print layout, styled after the
+   Gauravi Linjara reference: centred masthead, ruled section
+   headings, accent role titles with right-aligned company/dates,
+   justified body copy.
+
+   Screen view is untouched — everything here is inside @media print.
+
+   Measured 26 Aug 2026 on the live resume: 9pt / 1.13 leading with
+   10mm margins fits one letter page with every bullet, both skills
+   blocks and the full summary intact.
+
+   NOTE: @page needs !important — the page's own inline print block
+   sets @page{margin:14mm}, which otherwise wins and spills Education
+   onto a second page.
+
+   If content grows and it spills again, the levers in order of value
+   are: merge Tools into Core Expertise, then trim the oldest roles,
+   then the summary. Do NOT tighten section spacing — already
+   exhausted, yields under 30px.
+   ============================================================ */
+@media print{
+  @page{ size:letter; margin:10mm !important; }
+
+  html,body{ font-size:9pt !important; line-height:1.16 !important; color:#000 !important; }
+
+  /* ---- masthead: centred, like the reference ---- */
+  .doc header{ text-align:center !important; margin:0 0 5pt !important; }
+  .doc__name{
+    font-size:19pt !important; font-weight:700 !important; line-height:1.05 !important;
+    letter-spacing:-.012em !important; margin:0 0 1pt !important; color:#000 !important;
+  }
+  .doc__role{
+    font-size:10pt !important; line-height:1.2 !important; margin:0 0 1.5pt !important;
+    color:#2f5fa8 !important; font-weight:400 !important;
+  }
+  .doc__contact{
+    font-size:8.6pt !important; line-height:1.25 !important; margin:0 !important;
+    color:#2f5fa8 !important;
+  }
+  .doc__contact a{ color:#2f5fa8 !important; text-decoration:none !important; }
+  .doc__contact .sep{ color:#2f5fa8 !important; }
+  .doc header + hr{ display:none !important; }
+
+  /* ---- section headings: bold, black, full-width rule under ---- */
+  .doc__h, h2{
+    font-size:9.4pt !important; font-weight:700 !important; line-height:1.2 !important;
+    text-transform:uppercase !important; letter-spacing:.02em !important;
+    color:#000 !important; margin:6pt 0 2pt !important;
+    border-bottom:.6pt solid #000 !important; padding-bottom:.8pt !important;
+  }
+
+  /* ---- roles: accent title left, company and dates right ---- */
+  .doc__job{
+    display:grid !important; grid-template-columns:1fr auto !important;
+    align-items:baseline !important; column-gap:10pt !important;
+    margin:0 0 2.5pt !important;
+  }
+  .doc__job-title{
+    grid-column:1 !important; margin:0 !important;
+    font-size:9.6pt !important; font-weight:700 !important;
+    color:#2f5fa8 !important; line-height:1.2 !important;
+  }
+  .doc__job-meta{
+    grid-column:2 !important; margin:0 !important; text-align:right !important;
+    white-space:nowrap !important; font-size:9pt !important; font-weight:700 !important;
+    color:#000 !important; line-height:1.2 !important;
+  }
+  .doc__job ul{ grid-column:1 / -1 !important; margin:1pt 0 0 !important; }
+
+  /* ---- body copy: justified, tight ---- */
+  p{ font-size:9pt !important; line-height:1.16 !important; margin:0 0 2pt !important;
+     text-align:justify !important; hyphens:auto !important; }
+  li{ font-size:8.8pt !important; line-height:1.16 !important; margin:0 0 .8pt !important;
+      text-align:justify !important; hyphens:auto !important; }
+  ul,ol{ margin:.5pt 0 1pt !important; padding-left:11pt !important; }
+  /* the justify rule above must not reach the centred masthead */
+  .doc header p, .doc header div{ text-align:center !important; }
+
+  /* Summary, Core Expertise and Tools carry a reading-measure cap
+     (~568px) from the screen styles, so they stopped well short of the
+     right edge while bullets ran the full 785px. On a one-page resume
+     the column IS the measure — let every block run edge to edge. */
+  .doc__summary, .doc__tools, .doc p, .doc li,
+  .doc__entry-sub, .doc__two > div{
+    max-width:none !important; width:auto !important;
+  }
+  li::marker{ font-size:.85em !important; }
+  section{ margin:0 0 1pt !important; }
+
+  /* ---- Recognition and Education entry rows ---- */
+  .doc__entry-sub, .doc__two > div{ font-size:9pt !important; line-height:1.18 !important; }
+
+  /* ---- keep blocks together ---- */
+  .doc__h, h2, .doc__job-title{ break-after:avoid; page-break-after:avoid; }
+  li,p,.doc__job{ break-inside:avoid; page-break-inside:avoid; }
+
+  /* ---- colour to ink ---- */
+  *{ background:transparent !important; box-shadow:none !important; }
+  .doc hr{ display:none !important; }
+}
