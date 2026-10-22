@@ -2601,7 +2601,8 @@ main.page--leaving {
   overflow: hidden;
   background: var(--surface);
 }
-.cs-figure__frame img {
+.cs-figure__frame img,
+.cs-figure__frame video {
   display: block;
   width: 100%;
   height: auto;
